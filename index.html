@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Mendoza Martínez</title>
+<meta name="claude:search" content="A bilingual personal website for an economist, organized entirely as a theory of change. A side menu opens each stage: inputs, activities, outputs, outcomes and impact, with programs, platforms, publications and counting figures inside them. White pages with serif type, charcoal and gold accents and gentle motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#22252B;--soft:#5c6068;
+--rule:#e4e0d6;--tint:#F5F1E6;
+--sea:#2F3440;--glass:#d9c48f;--coral:#B08D3C;--acc:#2F3440;--hot:#8A6A22}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root[data-lang=es] .en{display:none!important}
+:root:not([data-lang=es]) .es{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow:hidden}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.15}
+a{color:var(--acc);text-underline-offset:3px}
+.sans{font-family:Inter,system-ui,sans-serif}
+
+.app{height:100%;display:grid;grid-template-columns:minmax(240px,280px) minmax(0,1fr)}
+
+/* sidebar */
+.side{background:var(--bg);color:var(--ink);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding:28px 22px 20px max(22px,env(safe-area-inset-left,0px));overflow:auto}
+.side h1{font-size:25px;line-height:1.15;font-weight:600}
+.side h1{color:var(--acc)}
+.side .tl{font:400 14px/1.45 Inter,sans-serif;color:var(--soft);margin:8px 0 20px}
+
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;margin:2px -10px 0;border-radius:8px;color:var(--ink);text-decoration:none;font:500 15px Inter,sans-serif}
+.menu a:hover{background:var(--tint);color:var(--acc)}
+.menu a[aria-current=page]{background:var(--tint);color:var(--acc);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+.menu a:focus-visible,.lang button:focus-visible,.burger:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.side .foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 13px Inter,sans-serif;color:var(--soft)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:36px;text-align:center;font:600 13px Inter,sans-serif;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--sea);color:#fff}
+
+/* main */
+.main{overflow:auto;padding:clamp(32px,6vw,88px) max(20px,5vw,env(safe-area-inset-right,0px)) 48px max(20px,5vw)}
+.sec{max-width:820px}
+.sec[hidden]{display:none}
+.kick{font:600 13px Inter,sans-serif;color:var(--hot);margin:0 0 8px}
+.sec h2.ttl{font:600 clamp(36px,5.2vw,58px)/1.04 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--acc);margin:0 0 10px}
+.subt{font:500 clamp(19px,2.2vw,24px)/1.35 "Source Serif 4",Georgia,serif;color:var(--hot);margin:0 0 22px;max-width:60ch}
+.sec h3{font-size:19px}
+.lead{font-size:clamp(18px,1.8vw,20px);line-height:1.6;margin:0 0 26px}
+p{margin:0 0 14px}
+.meta{font:400 14px/1.45 Inter,sans-serif;color:var(--soft)}
+
+/* impact */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.fig{padding:16px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font:700 clamp(28px,3.4vw,38px)/1.05 "Source Serif 4",Georgia,serif;color:var(--acc);margin-bottom:6px}
+.fig span{font:400 14px/1.45 Inter,sans-serif;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid var(--rule);color:var(--ink)}
+.cta a.pri{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* entries */
+.ent{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 22px;padding:16px 0;border-top:1px solid var(--rule)}
+.ent:last-child{border-bottom:1px solid var(--rule)}
+.ent .when{font:500 13.5px/1.5 Inter,sans-serif;color:var(--soft);padding-top:3px}
+.ent .org{font-style:italic;color:var(--soft);font-size:16px;margin-bottom:4px}
+.ent ul{margin:6px 0 0;padding-left:1.1em}
+.ent li{margin-bottom:4px;font-size:16px}
+.now{font:600 11.5px Inter,sans-serif;background:var(--sea);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px}
+.gov{font:600 11.5px Inter,sans-serif;background:var(--tint);color:var(--acc);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px}
+.url{font:500 14px Inter,sans-serif;word-break:break-word}
+
+/* publications */
+ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pubs li{counter-increment:p;position:relative;padding:16px 0 16px 2.4em;border-top:1px solid var(--rule)}
+ol.pubs li:last-child{border-bottom:1px solid var(--rule)}
+ol.pubs li::before{content:"[" counter(p) "]";position:absolute;left:0;top:16px;font:500 14px Inter,sans-serif;color:var(--soft)}
+.ti{font-weight:600}
+.pl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font:500 14px Inter,sans-serif}
+
+/* skills */
+dl.sk{display:grid;grid-template-columns:10em minmax(0,1fr);gap:0 22px;margin:0}
+dl.sk dt,dl.sk dd{padding:12px 0;border-top:1px solid var(--rule);margin:0}
+dl.sk dt{font:600 14px/1.5 Inter,sans-serif;color:var(--soft);padding-top:15px}
+.contact dd a{font-weight:600}
+
+.toc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:6px 0 0;align-items:start}
+.st{position:relative;padding:0 14px 0 0}
+.st+.st{padding-left:14px;border-left:1px dashed var(--rule)}
+.st+.st::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-top:2px solid var(--soft);border-right:2px solid var(--soft);transform:rotate(45deg);background:var(--bg)}
+.st summary{list-style:none;cursor:pointer;border-radius:8px}
+.st summary::-webkit-details-marker{display:none}
+.st summary:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.st h3{font:600 15px/1.25 Inter,sans-serif;color:#fff;background:var(--c);border-radius:8px;padding:10px 34px 10px 12px;position:relative;min-height:44px}
+.st h3::after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:400 22px Inter,sans-serif}
+.st[open] h3::after{content:"\2212"}
+.st[open] summary{margin-bottom:10px}
+.tbar{display:flex;justify-content:flex-end;margin:0 0 12px}
+.tbar button{all:unset;cursor:pointer;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;font:600 14px Inter,sans-serif;color:var(--acc)}
+.tbar button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.st h3 small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.st ul{list-style:none;margin:0;padding:0}
+.st li{font-size:14.5px;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--rule)}
+.st li b{display:block;font:700 20px/1.1 "Source Serif 4",Georgia,serif;color:var(--hot)}
+.s1{--c:#6b6f78}.s2{--c:#4a4f5c}.s3{--c:#2F3440}.s4{--c:#8A6A22}.s5{--c:#9C7A2F}
+.st.s5 .vis{background:var(--tint);border:1px solid var(--rule);border-radius:10px;padding:12px;font-size:15.5px;line-height:1.5}
+.sec#toc{max-width:1240px}
+@media(max-width:1100px){.toc{grid-template-columns:minmax(0,1fr)}.st,.st+.st{padding:0 0 18px;border-left:0}.st+.st{padding-top:20px}.st+.st::before{left:50%;top:-2px;transform:translateX(-50%) rotate(135deg)}.st ul{columns:2;column-gap:20px}.st li{break-inside:avoid}}
+@media(max-width:560px){.st ul{columns:1}}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.idx a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--rule);border-top:3px solid var(--coral);border-radius:10px;text-decoration:none;color:var(--soft);font:400 14px/1.45 Inter,sans-serif;background:var(--bg)}
+.idx a b{font:600 18px/1.25 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.idx a:hover{background:var(--tint)}
+.idx a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.sec#home{max-width:1000px}
+.grp{font:600 14px Inter,sans-serif;color:var(--hot);margin:22px 0 4px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:0 0 26px}
+.hero a{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;background:var(--sea);color:#fff;position:relative;overflow:hidden;text-decoration:none;min-height:132px;transition:transform .25s}
+.hero a:hover{transform:translateY(-3px)}
+.hero a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.hero em{font:500 12px Inter,sans-serif;font-style:normal;opacity:.8;margin-top:auto;word-break:break-all}
+.hero a:nth-child(4),.hero a:nth-child(5){background:#9C7A2F}
+.hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff26 50%,transparent 70%);transform:translateX(-100%);animation:sheen 5s ease-in-out infinite}
+.hero a:nth-child(2)::after{animation-delay:1s}.hero a:nth-child(3)::after{animation-delay:2s}.hero a:nth-child(4)::after{animation-delay:3s}.hero a:nth-child(5)::after{animation-delay:4s}
+.hero b{display:block;font:600 18px/1.2 "Source Serif 4",Georgia,serif}
+.hero span{font:400 13.5px/1.4 Inter,sans-serif;opacity:.92}
+@keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flow{to{background-position:24px 0}}
+.sec:not([hidden]){animation:rise .45s ease-out both}
+.sec:not([hidden]) .idx a,.sec:not([hidden]) .hero a,.sec:not([hidden]) .st,.sec:not([hidden]) .ent{animation:rise .5s ease-out both}
+.idx a:nth-child(2),.hero a:nth-child(2),.st:nth-child(2),.ent:nth-child(2){animation-delay:.06s!important}
+.idx a:nth-child(3),.hero a:nth-child(3),.st:nth-child(3),.ent:nth-child(3){animation-delay:.12s!important}
+.idx a:nth-child(4),.hero a:nth-child(4),.st:nth-child(4),.ent:nth-child(4){animation-delay:.18s!important}
+.idx a:nth-child(5),.st:nth-child(5),.ent:nth-child(5){animation-delay:.24s!important}
+.idx a:nth-child(6),.ent:nth-child(6){animation-delay:.3s!important}
+.idx a:nth-child(7),.ent:nth-child(7){animation-delay:.36s!important}
+.idx a:nth-child(n+8){animation-delay:.42s!important}
+.idx a{transition:transform .2s,box-shadow .2s}
+.idx a:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px #2F344099}
+.st[open] ul,.st[open] .vis{animation:rise .35s ease-out both}
+.st+.st::after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--coral) 0 6px,transparent 6px 12px);background-size:2px 12px;animation:flowv 1.2s linear infinite;opacity:.55}
+@keyframes flowv{to{background-position:0 12px}}
+.st.s5 .vis{border-color:var(--coral);box-shadow:0 0 0 0 #9C7A2F55;animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #9C7A2F44}70%{box-shadow:0 0 0 10px #9C7A2F00}100%{box-shadow:0 0 0 0 #9C7A2F00}}
+.now{position:relative;padding-left:16px!important}
+.now::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#7fe0a8;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:1100px){.st+.st::after{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sea);color:#fff;padding:10px 14px;border-radius:8px;font:600 14px Inter,sans-serif}
+.skip:focus{top:12px}
+.srch{position:relative;margin:0 0 14px}
+.srch input{width:100%;min-height:44px;font:400 16px Inter,sans-serif;padding:0 12px 0 36px;border:1px solid var(--rule);border-radius:10px;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566176' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 12px center;color:var(--ink)}
+.srch input:focus{outline:2px solid var(--acc);outline-offset:1px;background-color:var(--bg)}
+.qr{list-style:none;margin:6px 0 0;padding:0}
+.qr:empty{display:none}
+.qr a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font:400 13.5px/1.4 Inter,sans-serif}
+.qr a b{display:block;color:var(--acc);font-weight:600}
+.qr a:hover,.qr a:focus-visible{background:var(--tint);outline:none}
+.qr li.none{font:400 13.5px Inter,sans-serif;color:var(--soft);padding:6px 10px}
+.grp2{font:600 12.5px Inter,sans-serif;color:var(--soft);margin:14px 0 2px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu{border-top:1px solid var(--rule)}
+.ctab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;background:#9C7A2F;color:#fff!important;text-decoration:none;font:600 15px Inter,sans-serif;box-shadow:none!important}
+.ctab:hover{background:#7d6124}
+.ctab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.menu a.ctab{margin:16px 0 0;padding:0 18px;justify-content:center;font:600 15px Inter,sans-serif;color:#fff}
+.menu a.ctab[aria-current=page],.menu a.ctab:hover{background:#7d6124;color:#fff}
+.ctab.sm{margin:0 0 0 auto;min-height:38px;padding:0 14px;font-size:14px}
+.crumb{font:400 13.5px Inter,sans-serif;color:var(--soft);margin:0 0 6px}
+.crumb a{color:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:16px;border-top:1px solid var(--rule)}
+.pn a{display:flex;flex-direction:column;max-width:48%;text-decoration:none;font:600 15px Inter,sans-serif;color:var(--acc);padding:6px 0}
+.pn a small{font-weight:400;font-size:12.5px;color:var(--soft)}
+.pn a.nx{margin-left:auto;text-align:right}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:48px;padding:22px 0 8px;border-top:2px solid var(--sea);font:400 14px/1.5 Inter,sans-serif;color:var(--soft)}
+.ft b{color:var(--acc);font-family:"Source Serif 4",Georgia,serif;font-size:16px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.fl a{color:var(--acc);min-height:32px;display:inline-flex;align-items:center}
+.feat,.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:12px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px #2F344080}
+.card:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.card .art{aspect-ratio:16/9;background:var(--tint);display:block}
+.card .art svg{width:100%;height:100%;display:block}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.card .o{font:400 13.5px/1.4 Inter,sans-serif;color:var(--soft)}
+.card p{font-size:15.5px;line-height:1.5;margin:4px 0 0}
+.card .go{margin-top:auto;padding-top:10px;font:600 14px Inter,sans-serif;color:var(--hot);display:flex;justify-content:space-between;gap:8px;align-items:center;word-break:break-word}
+.card .gv{font:600 11.5px Inter,sans-serif;background:var(--tint);color:var(--acc);border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:6px}
+.flow-st{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px;border-radius:14px;background:var(--c);color:#fff;text-decoration:none;min-height:170px;transition:transform .25s,box-shadow .25s}
+.flow-st:hover{transform:translateY(-4px);box-shadow:0 16px 32px -20px #0008}
+.flow-st:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.flow-st b{font:600 19px/1.15 "Source Serif 4",Georgia,serif}
+.flow-st small{font:600 12.5px Inter,sans-serif;opacity:.85}
+.flow-st span{font:400 14px/1.4 Inter,sans-serif;opacity:.95;margin-top:auto}
+.flow-st+.flow-st::before{content:"";position:absolute;left:-22px;top:50%;width:18px;height:2px;background:var(--coral);transform:translateY(-50%)}
+.flow-st+.flow-st::after{content:"";position:absolute;left:-12px;top:50%;width:0;height:0;border-left:8px solid var(--coral);border-top:6px solid transparent;border-bottom:6px solid transparent;transform:translateY(-50%)}
+.sec:not([hidden]) .flow-st{animation:rise .5s ease-out both}
+.flow-st:nth-child(2){animation-delay:.08s!important}.flow-st:nth-child(3){animation-delay:.16s!important}.flow-st:nth-child(4){animation-delay:.24s!important}.flow-st:nth-child(5){animation-delay:.32s!important}
+.ogrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.ogrid li{border:1px solid var(--rule);border-top:3px solid var(--coral);border-radius:12px;padding:16px;font-size:15px;line-height:1.45}
+.ogrid li b{display:block;font:700 clamp(28px,3.6vw,38px)/1.05 "Source Serif 4",Georgia,serif;color:var(--hot);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.sec:not([hidden]) .ogrid li{animation:rise .5s ease-out both}
+.olist{margin:0;padding-left:1.1em}.olist li{margin-bottom:8px}
+blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--coral);background:var(--tint);border-radius:0 14px 14px 0;font:500 clamp(20px,2.4vw,26px)/1.45 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.mlinks{margin:18px 0 0;font:400 13.5px/1.7 Inter,sans-serif;word-break:break-word}
+@media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr);gap:30px}.flow-st{min-height:0}.flow-st+.flow-st::before{left:50%;top:-26px;width:2px;height:18px;transform:translateX(-50%)}.flow-st+.flow-st::after{left:50%;top:-11px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--coral);border-bottom:0;transform:translateX(-50%)}}
+.step{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 18px;position:sticky;top:-1px;z-index:3;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--rule)}
+.step a{font:600 13px Inter,sans-serif;color:var(--soft);text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid var(--rule);min-height:34px;display:inline-flex;align-items:center}
+.step a:hover{color:var(--acc);border-color:var(--acc)}
+.step a[aria-current]{background:var(--sea);border-color:var(--sea);color:#fff}
+.step a.s5[aria-current],.step a.s6[aria-current]{background:#9C7A2F;border-color:#9C7A2F}
+.step i{width:10px;height:2px;background:var(--rule)}
+@media(max-width:760px){.step{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.step a{flex:none}}
+.howto{display:inline-block;font:500 14px/1.45 Inter,sans-serif;color:var(--acc);background:var(--tint);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:0 0 20px}
+.bar{display:none}
+@media(max-width:760px){
+ body{font-size:16.5px}
+ .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .bar{display:flex;align-items:center;gap:12px;background:var(--bg);color:var(--acc);border-bottom:1px solid var(--rule);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top,0px))}
+ .bar b{font:600 18px "Source Serif 4",Georgia,serif}
+ .burger{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;color:var(--acc)}
+ .burger::before{content:"";width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+ .side{position:fixed;inset:0 auto 0 0;padding-top:max(20px,env(safe-area-inset-top,0px));width:min(84vw,300px);z-index:10;transform:translateX(-102%);transition:transform .22s;box-shadow:0 0 0 100vmax #0000}
+ .side.open{transform:none;box-shadow:0 0 0 100vmax #0008}
+ .main{padding:24px 16px 40px}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ent{grid-template-columns:1fr}
+ dl.sk{grid-template-columns:1fr}
+ dl.sk dd{border-top:0;padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
+<div class="app">
+
+<header class="bar">
+  <button type="button" class="burger" id="burger" aria-controls="side" aria-expanded="false"><span class="en">Menu</span><span class="es">Menú</span></button>
+  <b>Diego Mendoza Martínez</b>
+</header>
+
+<nav class="side" id="side" aria-label="CV sections">
+  <h1>Diego Mendoza Martínez</h1>
+  <div class="tl"><span class="en">Economist. Design and evaluation of public policies and social programs</span><span class="es">Economista. Diseño y evaluación de políticas públicas y programas sociales</span></div>
+  <form class="srch" role="search" id="srch"><label for="q" class="sr"><span class="en">Search the site</span><span class="es">Buscar en el sitio</span></label><input id="q" type="search" autocomplete="off" placeholder="Search / Buscar" aria-controls="qr"><ul id="qr" class="qr" aria-live="polite"></ul></form>
+  <div class="menu">
+    <ul>
+      <li><a href="#toc"><span class="en">Theory of change</span><span class="es">Teoría de cambio</span></a></li>
+      <li><a href="#inputs"><span class="en">Inputs</span><span class="es">Insumos</span></a></li>
+      <li><a href="#activities"><span class="en">Activities</span><span class="es">Actividades</span></a></li>
+      <li><a href="#outputs"><span class="en">Outputs</span><span class="es">Productos</span></a></li>
+      <li><a href="#outcomes"><span class="en">Outcomes</span><span class="es">Resultados</span></a></li>
+      <li><a href="#impact"><span class="en">Impact</span><span class="es">Impacto</span></a></li>
+    </ul>
+    <p class="mlinks"><a href="mailto:dimendozamarti@gmail.com">dimendozamarti@gmail.com</a><br><a href="https://www.linkedin.com/in/diego-mendoza-m">LinkedIn</a></p>
+  </div>
+  <div class="foot">
+    <span>San Juan, Puerto Rico</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="b-en" aria-pressed="true">EN</button>
+      <button type="button" id="b-es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<main class="main" id="main">
+
+<section class="sec" id="toc" hidden>
+  <h2 class="ttl"><span class="en">Theory of change</span><span class="es">Teoría de cambio</span></h2>
+  <p class="subt"><span class="en">From training to public impact</span><span class="es">De la formación al impacto público</span></p>
+  <p class="howto"><span class="en">How to explore: tap any of the five stages below, or use the menu, to open that part of my path.</span><span class="es">Cómo explorar: toca cualquiera de las cinco etapas de abajo, o usa el menú, para abrir esa parte de mi trayectoria.</span></p>
+  <p class="lead en" style="max-width:70ch">Welcome! Since I am an impact evaluation nerd, I thought it would be fun to explain myself this way, as a theory of change. Throughout my life I have received inputs, like my education, training and the support of many people and institutions, and I have turned them into activities, outputs and outcomes that drive my path toward the impact I want to make. Explore each stage to get to know me, my work and where I am headed. My door is always open to collaborations and to sharing insights toward this goal.</p>
+  <p class="lead es" style="max-width:70ch">¡Te doy la bienvenida! Como soy un nerd de la evaluación de impacto, pensé que sería divertido explicarme de esta forma, como una teoría de cambio. A lo largo de mi vida he recibido insumos, como mi educación, mi formación y el apoyo de muchas personas e instituciones, y los he convertido en actividades, productos y resultados que impulsan mi trayectoria hacia el impacto que quiero lograr. Explora cada etapa para conocerme, conocer mi trabajo y saber hacia dónde voy. Mi puerta siempre está abierta para colaborar y compartir ideas con este objetivo.</p>
+  <div class="hero">
+    <a href="https://clustereseconomicos.ddec.pr.gov/"><b><span class="en">Economic Clusters Platform</span><span class="es">Plataforma de Clústeres Económicos</span></b><span><span class="en">Government of Puerto Rico, DDEC</span><span class="es">Gobierno de Puerto Rico, DDEC</span></span><em>clustereseconomicos.ddec.pr.gov</em></a>
+    <a href="https://datosmunicipios.ddec.pr.gov"><b><span class="en">Municipal Data Platform</span><span class="es">Plataforma de Datos Municipales</span></b><span><span class="en">Government of Puerto Rico, DDEC</span><span class="es">Gobierno de Puerto Rico, DDEC</span></span><em>datosmunicipios.ddec.pr.gov</em></a>
+    <a href="https://www.snice.gob.mx/"><b>SNICE</b><span><span class="en">Government of Mexico, Ministry of Economy</span><span class="es">Gobierno de México, Secretaría de Economía</span></span><em>snice.gob.mx</em></a>
+    <a href="https://www.criarsinagua.com/"><b>Criar sin agua</b><span><span class="en">Public site, IDJ</span><span class="es">Sitio público, IDJ</span></span><em>criarsinagua.com</em></a>
+    <a href="https://idj-calculadora-beneficios-pr.vercel.app/"><b><span class="en">Benefits Calculator</span><span class="es">Calculadora de Beneficios</span></b><span><span class="en">IDJ, 5 programs and 2 tax credits</span><span class="es">IDJ, 5 programas y 2 créditos contributivos</span></span><em>idj-calculadora-beneficios-pr.vercel.app</em></a>
+  </div>
+  <div class="flow"><a class="flow-st s1" href="#inputs"><b><span class="en">Inputs</span><span class="es">Insumos</span></b><small><span class="en">Training and skills</span><span class="es">Formación y habilidades</span></small><span><span class="en">University of Chicago, UDLAP and MITx; econometrics, evaluation and data science; 6 countries</span><span class="es">Universidad de Chicago, UDLAP y MITx; econometría, evaluación y ciencia de datos; 6 países</span></span></a><a class="flow-st s2" href="#activities"><b><span class="en">Activities</span><span class="es">Actividades</span></b><small><span class="en">What I do</span><span class="es">Lo que hago</span></small><span><span class="en">7 positions, 5 programs I manage or managed, 6 evaluations and field studies</span><span class="es">7 puestos, 5 programas que dirijo o dirigí, 6 evaluaciones y estudios de campo</span></span></a><a class="flow-st s3" href="#outputs"><b><span class="en">Outputs</span><span class="es">Productos</span></b><small><span class="en">What my work produced</span><span class="es">Lo que mi trabajo produjo</span></small><span><span class="en">5 public platforms, 4 selected publications and more tools and reports</span><span class="es">5 plataformas públicas, 4 publicaciones seleccionadas y más herramientas e informes</span></span></a><a class="flow-st s4" href="#outcomes"><b><span class="en">Outcomes</span><span class="es">Resultados</span></b><small><span class="en">Who it has reached</span><span class="es">A quiénes ha llegado</span></small><span><span class="en">12,000 jobseekers, 5,000 students, 78 municipalities and more</span><span class="es">12,000 personas en búsqueda de empleo, 5,000 estudiantes, 78 municipios y más</span></span></a><a class="flow-st s5" href="#impact"><b><span class="en">Impact</span><span class="es">Impacto</span></b><small><span class="en">The change I work toward</span><span class="es">El cambio al que apunto</span></small><span><span class="en">Vulnerable families starting from the same floor, with economic mobility</span><span class="es">Familias vulnerables que parten del mismo piso, con movilidad económica</span></span></a></div>
+</section>
+
+<section class="sec" id="inputs" hidden>
+  <h2 class="ttl"><span class="en">Inputs</span><span class="es">Insumos</span></h2>
+  <p class="subt"><span class="en">What I bring: training, skills and support</span><span class="es">Lo que aporto: formación, habilidades y apoyo</span></p>
+  <h3 class="grp"><span class="en">Education</span><span class="es">Formación</span></h3>
+  <div class="ent"><div class="when"><span class="en">June 2024</span><span class="es">Junio 2024</span></div><div>
+    <h3><span class="en">Master of Science in Computer Science and Public Policy (STEM)</span><span class="es">Maestría en Ciencias de la Computación y Política Pública (STEM)</span></h3>
+    <div class="org"><span class="en">Harris School of Public Policy, The University of Chicago</span><span class="es">Harris School of Public Policy, Universidad de Chicago</span></div>
+    <ul class="en"><li>Coursework: computer science applications, relational databases, machine learning, advanced statistics, program evaluation, methods of data collection, spatial cluster analysis and Public Policy Lab.</li><li>Certification in Global Health Administration and Policy; Teaching Assistant, Economics and Environmental Policy (Autumn 2022, Autumn 2023).</li></ul>
+    <ul class="es"><li>Cursos: aplicaciones de ciencias de la computación, bases de datos relacionales, aprendizaje automático, estadística avanzada, evaluación de programas, métodos de recolección de datos, análisis espacial de clústeres y Public Policy Lab.</li><li>Certificación en Administración y Política de Salud Global; asistente de cátedra en Economía y Política Ambiental (otoño 2022 y otoño 2023).</li></ul>
+  </div></div>
+  <div class="ent"><div class="when"><span class="en">June 2021</span><span class="es">Junio 2021</span></div><div>
+    <h3><span class="en">Bachelor of Science in Economics</span><span class="es">Licenciatura en Economía</span></h3>
+    <div class="org">Universidad de las Américas Puebla (UDLAP)</div>
+  </div></div>
+  <div class="ent"><div class="when"><span class="en">January 2021</span><span class="es">Enero 2021</span></div><div>
+    <h3><span class="en">MicroMasters in Data, Economics and Development Policy</span><span class="es">MicroMaster en Datos, Economía y Política de Desarrollo</span></h3>
+    <div class="org"><span class="en">MITx, Massachusetts Institute of Technology</span><span class="es">MITx, Instituto Tecnológico de Massachusetts</span></div>
+  </div></div>
+  <h3 class="grp"><span class="en">Skills, languages and countries</span><span class="es">Habilidades, idiomas y países</span></h3>
+  <dl class="sk">
+    <dt><span class="en">Core competencies</span><span class="es">Competencias</span></dt>
+    <dd><span class="en">Design and evaluation of public policies and social programs; impact evaluation and randomized controlled trials; economic analysis of the digital economy and regulation; indicator development and comparative analysis; coordination with government stakeholders.</span><span class="es">Diseño y evaluación de políticas públicas y programas sociales; evaluación de impacto y ensayos aleatorizados; análisis económico de la economía digital y la regulación; desarrollo de indicadores y análisis comparado; coordinación con actores de gobierno.</span></dd>
+    <dt><span class="en">Technical</span><span class="es">Técnicas</span></dt>
+    <dd><span class="en">R, Stata, Python, SQL, Git, Jupyter, Dash, Shiny, Tableau, API integration, QGIS, GeoDa, SurveyCTO, Qualtrics; econometrics, quantitative and qualitative research.</span><span class="es">R, Stata, Python, SQL, Git, Jupyter, Dash, Shiny, Tableau, integración de APIs, QGIS, GeoDa, SurveyCTO, Qualtrics; econometría, investigación cuantitativa y cualitativa.</span></dd>
+    <dt><span class="en">Data sources</span><span class="es">Fuentes de datos</span></dt>
+    <dd><span class="en">U.S. Census Bureau and American Community Survey (ACS), Bureau of Labor Statistics (QCEW), government administrative data, survey and interview data, unstructured data, learning analytics.</span><span class="es">Oficina del Censo de EE. UU. y American Community Survey (ACS), Bureau of Labor Statistics (QCEW), datos administrativos de gobierno, encuestas y entrevistas, datos no estructurados, analítica de aprendizaje.</span></dd>
+    <dt><span class="en">Languages</span><span class="es">Idiomas</span></dt>
+    <dd><span class="en">Spanish (native), English (fluent).</span><span class="es">Español (nativo), inglés (fluido).</span></dd>
+    <dt><span class="en">Country experience</span><span class="es">Experiencia por país</span></dt>
+    <dd><span class="en">Puerto Rico, Mexico, United States, Kenya, Mozambique, India.</span><span class="es">Puerto Rico, México, Estados Unidos, Kenia, Mozambique, India.</span></dd>
+  </dl>
+  <h3 class="grp"><span class="en">Fellowships and awards that supported my path</span><span class="es">Becas y premios que apoyaron mi trayectoria</span></h3>
+  <div id="aw"></div>
+
+</section>
+
+<section class="sec" id="activities" hidden>
+  <h2 class="ttl"><span class="en">Activities</span><span class="es">Actividades</span></h2>
+  <p class="subt"><span class="en">What I do: programs, evaluations and roles</span><span class="es">Lo que hago: programas, evaluaciones y puestos</span></p>
+  <h3 class="grp"><span class="en">Programs</span><span class="es">Programas</span></h3>
+  <div id="pg"></div>
+  <h3 class="grp"><span class="en">Evaluations and field research</span><span class="es">Evaluaciones e investigación de campo</span></h3>
+  <div id="ev"></div>
+  <h3 class="grp"><span class="en">Professional experience</span><span class="es">Experiencia profesional</span></h3>
+  <div id="jobs"></div>
+
+</section>
+
+<section class="sec" id="outputs" hidden>
+  <h2 class="ttl"><span class="en">Outputs</span><span class="es">Productos</span></h2>
+  <p class="subt"><span class="en">What my work has produced</span><span class="es">Lo que mi trabajo ha producido</span></p>
+  <h3 class="grp"><span class="en">Public platforms</span><span class="es">Plataformas públicas</span></h3>
+  <div id="prods"></div>
+  <h3 class="grp"><span class="en">Tools, reports and policy work</span><span class="es">Herramientas, informes y trabajo de política</span></h3>
+  <ul class="olist">
+      <li><span class="en">Oasis 360 impact report, as co-author</span><span class="es">Informe de impacto de Oasis 360, como coautor</span></li>
+      <li><span class="en">Co-Navigator proposal to Cities Deliver, an AI tool for case workers with the Municipality of San Juan</span><span class="es">Propuesta del Co-Navegador a Cities Deliver, herramienta de IA para trabajadores de casos con el Municipio de San Juan</span></li>
+      <li><span class="en">Randomization and job-matching algorithms for a J-PAL-funded trial</span><span class="es">Algoritmos de aleatorización y emparejamiento laboral para un ensayo financiado por J-PAL</span></li>
+      <li><span class="en">R pipelines with automated, real-time reports for school district leaders</span><span class="es">Flujos de datos en R con reportes automatizados y en tiempo real para líderes de distrito escolar</span></li>
+      <li><span class="en">Bilingual policy briefs and executive decks for cabinet-level officials</span><span class="es">Informes de política y presentaciones ejecutivas bilingües para funcionarios de nivel de gabinete</span></li>
+      <li><span class="en">Tariff sections of the 7th reform of Mexico's General Import and Export Tax Law</span><span class="es">Secciones arancelarias de la 7.ª reforma de la Ley de los Impuestos Generales de Importación y de Exportación</span></li>
+      <li><span class="en">Tracking system that automated sampling logistics for an HIV-prevention trial</span><span class="es">Sistema de seguimiento que automatizó la logística de muestreo de un ensayo de prevención del VIH</span></li>
+      <li><span class="en">Dashboards: AI-assisted data exploration (Dash) and U.S. Congress bill tracking (Shiny)</span><span class="es">Tableros: exploración de datos asistida por IA (Dash) y seguimiento de iniciativas del Congreso de EE. UU. (Shiny)</span></li>
+  </ul>
+  <h3 class="grp"><span class="en">Selected publications</span><span class="es">Publicaciones seleccionadas</span></h3>
+  <ol class="pubs">
+    <li>Mendoza Velázquez, A., García Flores, M. Á., &amp; Mendoza Martínez, D. (2026). <span class="ti en">Dynamics of subnational public investment and foreign investment in Mexico: An analysis of competition, displacement, and fiscal acceleration.</span><span class="ti es">Dinámicas de la inversión pública subnacional y la inversión extranjera en México: un análisis de competencia, desplazamiento y aceleración fiscal.</span> <i>El Trimestre Económico</i>, 93(370), 341–372.
+      <div class="pl"><a href="https://www.scielo.org.mx/pdf/ete/v93n370/2448-718X-ete-93-370-341.pdf"><span class="en">Full text (SciELO)</span><span class="es">Texto completo (SciELO)</span></a><span class="meta">DOI 10.20430/ete.v93i370.2695</span></div></li>
+    <li>Mendoza-Velázquez, A., Smith, H. J., &amp; Mendoza-Martínez, D. (2023). <span class="ti">Regional growth, debt thresholds and subnational sustainability.</span> <i>Revista Mexicana de Economía y Finanzas</i>, 18(2).
+      <div class="pl"><a href="https://remef.org.mx/index.php/remef/article/view/856"><span class="en">Article (REMEF)</span><span class="es">Artículo (REMEF)</span></a><span class="meta">DOI 10.21919/remef.v18i2.856</span></div></li>
+    <li>Mendoza Martínez, D. (<span class="en">co-author</span><span class="es">coautor</span>) (2021). <span class="ti en">Affordable housing with variable payments for workers in the tourism sector contributing to Infonavit.</span><span class="ti es">Vivienda asequible con pagos variables para trabajadores del sector turístico que cotizan al Infonavit.</span> <span class="en">INFONAVIT National Prize in Economics.</span><span class="es">Premio Nacional de Economía INFONAVIT.</span></li>
+    <li>De la Torre, R. (2021). <span class="ti">La educación ante la pandemia de COVID-19. Vulnerabilidades, amenazas y riesgos en las entidades federativas de México.</span> <span class="en">Working paper 04/2021, Centro de Estudios Espinosa Yglesias. Collaborator.</span><span class="es">Documento de trabajo 04/2021, Centro de Estudios Espinosa Yglesias. Colaborador.</span>
+      <div class="pl"><a href="https://ceey.org.mx/wp-content/uploads/2021/06/04-De-la-Torre-2021.pdf"><span class="en">Working paper (CEEY)</span><span class="es">Documento de trabajo (CEEY)</span></a></div></li>
+  </ol>
+</section>
+
+<section class="sec" id="outcomes" hidden>
+  <h2 class="ttl"><span class="en">Outcomes</span><span class="es">Resultados</span></h2>
+  <p class="subt"><span class="en">Who my work has reached</span><span class="es">A quiénes ha llegado mi trabajo</span></p>
+  <ul class="ogrid">
+      <li><b class="cnt" data-to="12000">12,000</b><span class="en">low-income jobseekers served by an employment program I directed with DDEC</span><span class="es">personas de bajos ingresos atendidas por un programa de empleo que dirigí con el DDEC</span></li>
+      <li><b class="cnt" data-to="5000">5,000</b><span class="en">public school students in an AI-enabled math intervention I led</span><span class="es">estudiantes de escuelas públicas en una intervención de matemáticas con IA que dirigí</span></li>
+      <li><b class="cnt" data-to="520">520</b><span class="en">schools in India covered by the adaptive learning trial whose endline survey I developed</span><span class="es">escuelas de India en el ensayo de aprendizaje adaptativo cuya encuesta final desarrollé</span></li>
+      <li><b class="cnt" data-to="78">78</b><span class="en">municipalities with public indicators in one government platform</span><span class="es">municipios con indicadores públicos en una sola plataforma de gobierno</span></li>
+      <li><b class="cnt" data-to="3">3</b><span class="en">data platforms running on government domains in Puerto Rico and Mexico</span><span class="es">plataformas de datos en dominios de gobierno de Puerto Rico y México</span></li>
+      <li><b class="cnt" data-to="600" data-pre="USD " data-suf="K">USD 600K</b><span class="en">cash-transfer pilot for families in a program I manage</span><span class="es">piloto de transferencias en efectivo para familias en un programa que dirijo</span></li>
+      <li><b class="cnt" data-to="360" data-pre="USD " data-suf="K">USD 360K</b><span class="en">research funding secured with a proposal I authored</span><span class="es">financiamiento de investigación obtenido con una propuesta que redacté</span></li>
+      <li><b class="cnt" data-to="5">5</b><span class="en">public schools in the Two-Generation Model pilot</span><span class="es">escuelas públicas en el piloto del Modelo de Dos Generaciones</span></li>
+      <li><b>24 + 40</b><span class="en">focus groups and key-informant interviews I led in rural Mozambique</span><span class="es">grupos focales y entrevistas a informantes clave que dirigí en Mozambique rural</span></li>
+      <li><span class="en">SNICE launched nationwide; I presented it across Mexico with the Minister of Economy</span><span class="es">El SNICE se lanzó a nivel nacional; lo presenté en todo México con la persona titular de la Secretaría de Economía</span></li>
+      </ul>
+</section>
+
+<section class="sec" id="impact" hidden>
+  <h2 class="ttl"><span class="en">Impact</span><span class="es">Impacto</span></h2>
+  <p class="subt"><span class="en">The change I work toward</span><span class="es">El cambio al que apunto</span></p>
+  <blockquote class="imp en">I bridge data science and public policy to uplift underserved communities. My goal is that the most vulnerable families, in Latin America and beyond, start from the same floor with the same opportunities, so they can grow, learn and move up economically.</blockquote>
+  <p class="lead en" style="max-width:70ch">I see technology as a bridge to reduce economic inequality and expand economic mobility. My own path, and the education I received, was an awakening for me, and that awakening is what I want to share.</p>
+  <blockquote class="imp es">Uno la ciencia de datos y la política pública para impulsar a las comunidades menos atendidas. Mi objetivo es que las familias más vulnerables, en América Latina y más allá, partan del mismo piso con las mismas oportunidades, para que puedan crecer, educarse y progresar económicamente.</blockquote>
+  <p class="lead es" style="max-width:70ch">Veo la tecnología como un puente para reducir la desigualdad económica y fomentar la movilidad económica. Mi propio camino, y la educación que recibí, fueron un despertar para mí, y ese despertar es lo que quiero compartir.</p>
+  <p class="lead en" style="max-width:70ch">I'm an economist and data scientist, trained at the University of Chicago, where I earned a Master of Science in Computer Science and Public Policy. For more than five years I have worked with national and subnational governments in Latin America and the Caribbean to design and evaluate public policies and social programs. Today I lead the Economic Mobility Lab at the Instituto del Desarrollo de la Juventud (IDJ), and at Forward Society Lab (FOS) I work as an embedded technical advisor to Puerto Rico's Department of Education and Department of Economic Development and Commerce. What drives me is simple: rigorous evidence should shape the decisions that affect families, and the tools that carry it should be built with the people who use them.</p>
+  <p class="lead es" style="max-width:70ch">Soy economista y científico de datos, formado en la Universidad de Chicago, donde obtuve una Maestría en Ciencias de la Computación y Política Pública. Desde hace más de cinco años trabajo con gobiernos nacionales y subnacionales de América Latina y el Caribe en el diseño y la evaluación de políticas públicas y programas sociales. Hoy dirijo el Laboratorio de Movilidad Económica del Instituto del Desarrollo de la Juventud (IDJ) y, desde Forward Society Lab (FOS), soy asesor técnico integrado en el Departamento de Educación y el Departamento de Desarrollo Económico y Comercio de Puerto Rico. Lo que me mueve es sencillo: la evidencia rigurosa debe orientar las decisiones que afectan a las familias, y las herramientas que la llevan deben construirse con quienes las usan.</p>
+  <div class="cta"><a class="pri" href="mailto:dimendozamarti@gmail.com"><span class="en">Write to me</span><span class="es">Escríbeme</span></a><a href="https://www.linkedin.com/in/diego-mendoza-m">LinkedIn</a></div>
+</section>
+
+<footer class="ft">
+  <div><b>Diego Mendoza Martínez</b><br><span class="en">Economist and data scientist, San Juan, Puerto Rico</span><span class="es">Economista y científico de datos, San Juan, Puerto Rico</span></div>
+  <div class="fl"><a href="#toc"><span class="en">Theory of change</span><span class="es">Teoría de cambio</span></a><a href="#outputs"><span class="en">Outputs</span><span class="es">Productos</span></a><a href="#impact"><span class="en">Impact</span><span class="es">Impacto</span></a><a href="mailto:dimendozamarti@gmail.com">dimendozamarti@gmail.com</a><a href="https://www.linkedin.com/in/diego-mendoza-m">LinkedIn</a></div>
+</footer>
+</main>
+</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(a,b)=>`<span class="en">${esc(a)}</span><span class="es">${esc(b)}</span>`;
+
+const jobs=[
+ {o:["Instituto del Desarrollo de la Juventud (IDJ), San Juan, Puerto Rico","Instituto del Desarrollo de la Juventud (IDJ), San Juan, Puerto Rico"],r:["Senior Manager, Economic Mobility Lab","Gerente Sénior, Laboratorio de Movilidad Económica"],w:["Mar 2026 – present","mar. 2026 – actual"],now:1,b:[
+  ["I lead the research, data and evidence strategy of the Economic Mobility Lab, which advances economic mobility for families with children and youth in Puerto Rico.","Dirijo la estrategia de investigación, datos y evidencia del Laboratorio de Movilidad Económica, que impulsa la movilidad económica de familias con niñez y juventud en Puerto Rico."],
+  ["I built the Benefits Calculator, a decision-support tool that codifies eligibility rules and benefit formulas for 5 public assistance programs and 2 tax credits.","Desarrollé la Calculadora de Beneficios, herramienta de apoyo a la decisión que codifica las reglas de elegibilidad y las fórmulas de 5 programas de asistencia pública y 2 créditos contributivos."],
+  ["I led the Cities Deliver proposal for the Co-Navigator, an AI tool for case workers developed with the Municipality of San Juan.","Dirigí la propuesta a Cities Deliver para el Co-Navegador, herramienta de IA para trabajadores de casos desarrollada con el Municipio de San Juan."],
+  ["I lead the impact evaluation of Oasis 360, a job placement initiative of the Platform for Social Impact, following discovery research on participant readiness, labor demand and theory of change.","Dirijo la evaluación de impacto de Oasis 360, iniciativa de colocación laboral de la Plataforma para el Impacto Social, tras la investigación inicial sobre preparación de participantes, demanda laboral y teoría de cambio."],
+  ["I manage Bridge to Progress, including a USD 600K cash-transfer pilot, and The Power of Knowing; I also pilot a Two-Generation Model across 5 public schools.","Dirijo Puente al Progreso, que incluye un piloto de transferencias en efectivo de USD 600K, y El Poder de Saber; también implemento un piloto del Modelo de Dos Generaciones en 5 escuelas públicas."]]},
+ {o:["Forward Society Lab (FOS), San Juan, Puerto Rico","Forward Society Lab (FOS), San Juan, Puerto Rico"],r:["Research Manager","Gerente de Investigación"],w:["Sep 2024 – present","sep. 2024 – actual"],now:1,b:[
+  ["I serve as an embedded technical advisor to Puerto Rico's Department of Education (DEPR) and Department of Economic Development and Commerce (DDEC): decision tools, impact evaluations, policy memos and AI coaching for government teams.","Soy asesor técnico integrado en el Departamento de Educación (DEPR) y el Departamento de Desarrollo Económico y Comercio (DDEC) de Puerto Rico: herramientas de decisión, evaluaciones de impacto, memorandos de política y formación en IA para equipos de gobierno."],
+  ["I spearheaded an AI-enabled math remediation intervention reaching 5,000 public school students, with R pipelines linking Khan Academy analytics to administrative records.","Impulsé una intervención de recuperación en matemáticas con IA que alcanzó a 5,000 estudiantes de escuelas públicas, con flujos de datos en R que vinculan la analítica de Khan Academy con registros administrativos."],
+  ["I directed the implementation of the Innovative Job Search Strategies program within DDEC for 12,000 low-income jobseekers; I designed the stratified randomization and job-matching algorithms for its J-PAL-funded randomized trial.","Dirigí la implementación del programa Estrategias Innovadoras de Búsqueda de Empleo en el DDEC para 12,000 personas de bajos ingresos; diseñé la aleatorización estratificada y los algoritmos de emparejamiento laboral de su ensayo aleatorizado financiado por J-PAL."]]},
+ {o:["Busara Center for Behavioral Economics, Nairobi, Kenya","Busara Center for Behavioral Economics, Nairobi, Kenia"],r:["Consultant","Consultor"],w:["Jun 2023 – Sep 2024","jun. 2023 – sep. 2024"],b:[
+  ["I authored a successful USD 360K behavioral-research grant proposal on youth demand for electronic nicotine products in Kenya.","Redacté una propuesta de investigación conductual aprobada por USD 360K sobre la demanda juvenil de productos electrónicos de nicotina en Kenia."],
+  ["I automated Respondent-Driven Sampling logistics for an HIV-prevention trial with a Python ID and QR-code tracking system.","Automaticé la logística del muestreo dirigido por participantes en un ensayo de prevención del VIH mediante un sistema de seguimiento con identificadores y códigos QR en Python."],
+  ["I led a mixed-methods field study in rural Mozambique with 24 focus groups and 40 key-informant interviews.","Dirigí un estudio de campo de métodos mixtos en Mozambique rural con 24 grupos focales y 40 entrevistas a informantes clave."]]},
+ {o:["Development Innovation Lab, The University of Chicago","Development Innovation Lab, Universidad de Chicago"],r:["Research Assistant","Asistente de Investigación"],w:["Oct 2022 – Jun 2024","oct. 2022 – jun. 2024"],b:[
+  ["I conducted quantitative analysis of labor market and safety outcomes in Mexico; I developed the endline survey for a Personalized Adaptive Learning RCT in 520 schools in Andhra Pradesh, India.","Realicé análisis cuantitativo de mercado laboral y seguridad en México; desarrollé la encuesta final de un ensayo aleatorizado de aprendizaje adaptativo en 520 escuelas de Andhra Pradesh, India."]]},
+ {o:["Ministry of Economy, Mexico City","Secretaría de Economía, Ciudad de México"],r:["Department Head of Non-Tariff Regulations","Jefe de Departamento de Regulaciones No Arancelarias"],w:["Jun 2021 – Jun 2022","jun. 2021 – jun. 2022"],b:[
+  ["I led cross-ministry coordination and data centralization for the design and launch of the National Foreign Trade Information System (SNICE), and presented it nationwide with the Minister of Economy.","Dirigí la coordinación entre secretarías y la centralización de datos para el diseño y lanzamiento del Sistema Nacional de Información de Comercio Exterior (SNICE), y lo presenté en todo el país con la persona titular de la Secretaría."],
+  ["I drafted tariff sections of the 7th reform of the General Import and Export Tax Law and evaluated its impact on Mexican businesses.","Redacté secciones arancelarias de la 7.ª reforma de la Ley de los Impuestos Generales de Importación y de Exportación y evalué su impacto en las empresas."]]},
+ {o:["Embassy of Mexico, Washington, DC","Embajada de México, Washington, DC"],r:["Data Analyst and Policy Intern","Practicante de Análisis de Datos y Políticas"],w:["May – Jun 2021","may. – jun. 2021"],b:[
+  ["I built a Shiny dashboard to track U.S. Congress bills related to Mexico's trade and political agenda.","Desarrollé un tablero en Shiny para dar seguimiento a iniciativas del Congreso de EE. UU. vinculadas con la agenda comercial y política de México."]]},
+ {o:["National Council of Science and Technology (CONACYT), Mexico City","Consejo Nacional de Ciencia y Tecnología (CONACYT), Ciudad de México"],r:["Research Assistant","Asistente de Investigación"],w:["Jun 2019 – Oct 2021","jun. 2019 – oct. 2021"],b:[
+  ["I applied econometric modeling of subjective wellbeing, income distribution and human development, contributing to peer-reviewed research on inequality in Mexico.","Apliqué modelación econométrica de bienestar subjetivo, distribución del ingreso y desarrollo humano, como parte de investigación arbitrada sobre desigualdad en México."]]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="ent"><div class="when">${bi(j.w[0],j.w[1])}</div><div><h3>${bi(j.r[0],j.r[1])}${j.now?`<span class="now">${bi('Current','Actual')}</span>`:''}</h3><div class="org">${bi(j.o[0],j.o[1])}</div><ul>${j.b.map(x=>`<li>${bi(x[0],x[1])}</li>`).join('')}</ul></div></div>`).join('');
+
+const prods=[
+ {k:"clus",t:["Puerto Rico Economic Clusters Platform","Plataforma de Clústeres Económicos de Puerto Rico"],o:["FOS and the Department of Economic Development and Commerce (DDEC)","FOS y el Departamento de Desarrollo Económico y Comercio (DDEC)"],u:"https://clustereseconomicos.ddec.pr.gov/",l:"clustereseconomicos.ddec.pr.gov",g:1,d:["Maps establishments, employment and wages by industry cluster and municipality using BLS data, and compares Puerto Rico's competitiveness with U.S. states.","Mapea establecimientos, empleo y salarios por clúster industrial y municipio con datos del BLS, y compara la competitividad de Puerto Rico con los estados de EE. UU."]},
+ {k:"muni",t:["Puerto Rico Municipal Data Platform","Plataforma de Datos Municipales de Puerto Rico"],o:["FOS and DDEC","FOS y el DDEC"],u:"https://datosmunicipios.ddec.pr.gov",l:"datosmunicipios.ddec.pr.gov",g:1,d:["Unemployment, housing and demographic indicators for all 78 municipalities and their regions, with annual historical series from Census data.","Indicadores de desempleo, vivienda y demografía para los 78 municipios y sus regiones, con series históricas anuales a partir de datos del Censo."]},
+ {k:"snice",t:["National Foreign Trade Information System (SNICE)","Sistema Nacional de Información de Comercio Exterior (SNICE)"],o:["Ministry of Economy, Mexico","Secretaría de Economía, México"],u:"https://www.snice.gob.mx/",l:"snice.gob.mx",g:1,d:["Mexico's national digital service for foreign trade information. I coordinated its design, cross-ministry data centralization and launch.","Servicio digital nacional de información de comercio exterior de México. Coordiné su diseño, la centralización de datos entre secretarías y su lanzamiento."]},
+ {k:"water",t:["Criar sin agua","Criar sin agua"],o:["Instituto del Desarrollo de la Juventud (IDJ)","Instituto del Desarrollo de la Juventud (IDJ)"],u:"https://www.criarsinagua.com/",l:"criarsinagua.com",d:["Maps the water service zones of Puerto Rico's Aqueduct and Sewer Authority island-wide, combined with Census data and survey results.","Mapea las zonas de servicio de la Autoridad de Acueductos y Alcantarillados en toda la isla, junto con datos del Censo y resultados de encuestas."]},
+ {k:"calc",t:["Benefits Calculator","Calculadora de Beneficios"],o:["Instituto del Desarrollo de la Juventud (IDJ)","Instituto del Desarrollo de la Juventud (IDJ)"],u:"https://idj-calculadora-beneficios-pr.vercel.app/",l:"idj-calculadora-beneficios-pr.vercel.app",d:["Decision-support tool that models eligibility and benefits across 5 public assistance programs and 2 tax credits, showing how a raise or a new job changes household income.","Herramienta de apoyo a la decisión que modela la elegibilidad y los beneficios de 5 programas de asistencia pública y 2 créditos contributivos, y muestra cómo un aumento o un empleo nuevo cambia el ingreso del hogar."]},
+];
+const art={
+calc:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F5F1E6"/><rect x="110" y="22" width="100" height="140" rx="14" fill="#2F3440"/><rect x="122" y="34" width="76" height="30" rx="6" fill="#fff"/><text x="190" y="55" text-anchor="end" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#9C7A2F">+$</text><g fill="#d9c48f"><rect x="122" y="74" width="22" height="18" rx="4"/><rect x="149" y="74" width="22" height="18" rx="4"/><rect x="122" y="98" width="22" height="18" rx="4"/><rect x="149" y="98" width="22" height="18" rx="4"/><rect x="122" y="122" width="22" height="18" rx="4"/><rect x="149" y="122" width="22" height="18" rx="4"/></g><rect x="176" y="74" width="22" height="66" rx="4" fill="#9C7A2F"/><g fill="#2F3440" opacity=".25"><rect x="40" y="110" width="16" height="40" rx="3"/><rect x="62" y="90" width="16" height="60" rx="3"/><rect x="242" y="96" width="16" height="54" rx="3"/><rect x="264" y="70" width="16" height="80" rx="3"/></g></svg>`,
+clus:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F5F1E6"/><path d="M30 104 C70 70 130 66 170 78 C210 90 250 66 292 80 L286 112 C240 126 170 122 110 118 C70 116 40 118 30 104Z" fill="#2F3440" opacity=".16"/><circle cx="96" cy="96" r="22" fill="#2F3440" opacity=".85"/><circle cx="160" cy="92" r="14" fill="#9C7A2F" opacity=".85"/><circle cx="214" cy="100" r="18" fill="#4a4f5c" opacity=".75"/><circle cx="130" cy="108" r="8" fill="#d9c48f"/><circle cx="252" cy="92" r="9" fill="#9C7A2F" opacity=".6"/></svg>`,
+muni:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F5F1E6"/><g fill="#2F3440">${[46,66,40,80,58,32,74,62,88,50,70,44,84,60,52,76,48].map((h,i)=>`<rect x="${28+i*16}" y="${150-h}" width="10" height="${h}" rx="2"/>`).join('')}</g><rect x="156" y="62" width="10" height="88" rx="2" fill="#9C7A2F"/><path d="M22 150h276" stroke="#2F3440" stroke-width="2"/></svg>`,
+snice:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F5F1E6"/><circle cx="160" cy="90" r="46" fill="#2F3440"/><ellipse cx="160" cy="90" rx="46" ry="16" fill="none" stroke="#d9c48f" stroke-width="2"/><ellipse cx="160" cy="90" rx="18" ry="46" fill="none" stroke="#d9c48f" stroke-width="2"/><path d="M50 120 C90 40 230 40 270 120" fill="none" stroke="#9C7A2F" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="50" cy="120" r="7" fill="#9C7A2F"/><circle cx="270" cy="120" r="7" fill="#9C7A2F"/></svg>`,
+water:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#F5F1E6"/><path d="M30 120 C70 96 120 92 160 100 C200 108 240 92 290 102 L286 132 C240 142 180 140 120 138 C80 136 46 138 30 120Z" fill="#2F3440" opacity=".85"/><path d="M70 112 C86 108 102 108 116 112 L114 126 C98 128 84 128 70 124Z" fill="#d9c48f"/><path d="M150 108 C168 106 186 104 200 106 L200 124 C184 126 166 126 150 124Z" fill="#9C7A2F"/><path d="M220 104 C236 102 252 102 266 104 L266 122 C250 124 234 124 220 122Z" fill="#4a4f5c"/><path d="M160 26 C170 42 178 52 178 62 A18 18 0 0 1 142 62 C142 52 150 42 160 26Z" fill="#9C7A2F" opacity=".9"/></svg>`};
+const pk=['calc','clus','muni','snice','water'];
+const pcard=(p,i)=>`<a class="card" href="${esc(p.u)}"><span class="art">${art[p.k]}</span><span class="bd"><h3>${bi(p.t[0],p.t[1])}</h3><span class="o">${bi(p.o[0],p.o[1])}</span><p>${bi(p.d[0],p.d[1])}</p><span class="go"><span>${esc(p.l)}</span>${p.g?`<span class="gv">${bi('Government domain','Dominio de gobierno')}</span>`:p.k==='water'?`<span class="gv">${bi('Public site','Sitio público')}</span>`:''}</span></span></a>`;
+document.getElementById('prods').innerHTML=`<div class="pgrid">${prods.map(pcard).join('')}</div>`;
+
+const aw=[
+ ["Feb 2024","feb. 2024","First Place, Johnson & Johnson \"Henrietta Lacks\" Health Equity Case Competition","Primer lugar, Competencia de Casos de Equidad en Salud \"Henrietta Lacks\" de Johnson & Johnson","University of Michigan Ross School of Business","Ross School of Business, Universidad de Michigan"],
+ ["Jun 2023","jun. 2023","Arthur Quern Fellowship in Global Health Policy","Arthur Quern Fellowship en Política de Salud Global","The University of Chicago","Universidad de Chicago"],
+ ["May 2023","may. 2023","Research Grant, Midway Fund and Institute of Politics","Beca de investigación, Midway Fund e Institute of Politics","The University of Chicago","Universidad de Chicago"],
+ ["Mar 2022","mar. 2022","Fellowship, Evans School of Public Policy and Governance","Beca, Evans School of Public Policy and Governance","University of Washington","Universidad de Washington"],
+ ["Apr 2021","abr. 2021","Second National Place, INFONAVIT First Prize in Economics","Segundo lugar nacional, Primer Premio de Economía INFONAVIT","INFONAVIT, Mexico","INFONAVIT, México"]
+];
+document.getElementById('aw').innerHTML=aw.map(a=>`<div class="ent"><div class="when">${bi(a[0],a[1])}</div><div><h3>${bi(a[2],a[3])}</h3><div class="org">${bi(a[4],a[5])}</div></div></div>`).join('');
+
+const pg=[
+ {t:["Bridge to Progress","Puente al Progreso"],o:["IDJ, Program manager","IDJ, Director del programa"],w:["2026 – present","2026 – actual"],d:["Workforce and benefits navigation program for families in Puerto Rico, including a USD 600K cash-transfer pilot.","Programa de navegación laboral y de beneficios para familias en Puerto Rico, que incluye un piloto de transferencias en efectivo de USD 600K."]},
+ {t:["The Power of Knowing","El Poder de Saber"],o:["IDJ, Program manager","IDJ, Director del programa"],w:["2026 – present","2026 – actual"],d:["Education program for parents and caregivers.","Programa de educación para madres, padres y cuidadores."]},
+ {t:["Two-Generation Model","Modelo de Dos Generaciones"],o:["IDJ, Pilot lead","IDJ, Responsable del piloto"],w:["2026 – present","2026 – actual"],d:["Pilot of a two-generation model that serves children and their families together, across 5 public schools in Puerto Rico.","Piloto de un modelo de dos generaciones que atiende a la niñez y a sus familias en conjunto, en 5 escuelas públicas de Puerto Rico."]},
+ {t:["Innovative Job Search Strategies","Estrategias Innovadoras de Búsqueda de Empleo"],o:["FOS with DDEC, Implementation director","FOS con el DDEC, Director de implementación"],w:["Since 2024","Desde 2024"],d:["I directed the program's implementation within DDEC, expanding evidence-based employment services to 12,000 low-income jobseekers.","Dirigí la implementación del programa en el DDEC, ampliando servicios de empleo basados en evidencia a 12,000 personas de bajos ingresos."]},
+ {t:["AI-enabled math remediation","Recuperación en matemáticas con IA"],o:["FOS with DEPR, Lead","FOS con el DEPR, Responsable"],w:["Since 2024","Desde 2024"],d:["I spearheaded an intervention across Puerto Rico's public school system reaching 5,000 students, with automated reporting that links Khan Academy analytics to administrative records.","Impulsé una intervención en el sistema de escuelas públicas de Puerto Rico que alcanzó a 5,000 estudiantes, con reportes automatizados que vinculan la analítica de Khan Academy con registros administrativos."]}
+];
+const ev=[
+ {t:["Oasis 360 impact evaluation","Evaluación de impacto de Oasis 360"],o:["IDJ with the Platform for Social Impact, Evaluation lead","IDJ con la Plataforma para el Impacto Social, Responsable de la evaluación"],w:["2026 – present","2026 – actual"],d:["I lead the impact evaluation of a job placement initiative in San Juan, after leading its discovery research on participant readiness, labor demand and theory of change; I co-authored its impact report.","Encabezo la evaluación de impacto de una iniciativa de colocación laboral en San Juan, tras dirigir su investigación inicial sobre preparación de participantes, demanda laboral y teoría de cambio; soy coautor de su informe de impacto."]},
+ {t:["Randomized trial of job search strategies","Ensayo aleatorizado de estrategias de búsqueda de empleo"],o:["FOS with DDEC, Randomization and data design","FOS con el DDEC, Diseño de aleatorización y datos"],w:["Since 2024","Desde 2024"],d:["I designed the stratified randomization and job-matching algorithms in Python for a J-PAL-funded randomized trial; I oversaw IRB development and data-governance compliance.","Diseñé en Python la aleatorización estratificada y los algoritmos de emparejamiento laboral de un ensayo aleatorizado financiado por J-PAL; supervisé el desarrollo del IRB y el cumplimiento de gobernanza de datos."]},
+ {t:["HIV-prevention trial and youth nicotine study","Ensayo de prevención del VIH y estudio sobre nicotina en jóvenes"],o:["Busara Center for Behavioral Economics, Consultant","Busara Center for Behavioral Economics, Consultor"],w:["2023 – 2024","2023 – 2024"],d:["I automated Respondent-Driven Sampling logistics for an HIV-prevention trial; I authored a successful USD 360K grant proposal on youth demand for electronic nicotine products in Kenya.","Automaticé la logística del muestreo dirigido por participantes en un ensayo de prevención del VIH; redacté una propuesta aprobada por USD 360K sobre la demanda juvenil de productos electrónicos de nicotina en Kenia."]},
+ {t:["Mixed-methods field study in rural Mozambique","Estudio de campo de métodos mixtos en Mozambique rural"],o:["Busara, Field lead","Busara, Responsable de campo"],w:["2023 – 2024","2023 – 2024"],d:["I managed logistics, recruited and trained enumerators, and moderated 24 focus groups and 40 key-informant interviews.","Gestioné la logística, reclutó y capacitó a encuestadores, y moderó 24 grupos focales y 40 entrevistas a informantes clave."]},
+ {t:["Personalized Adaptive Learning RCT","Ensayo aleatorizado de aprendizaje adaptativo personalizado"],o:["Development Innovation Lab, University of Chicago, Research assistant","Development Innovation Lab, Universidad de Chicago, Asistente de investigación"],w:["2022 – 2024","2022 – 2024"],d:["I developed the endline survey for a large-scale trial in 520 schools in Andhra Pradesh, India.","Desarrollé la encuesta final de un ensayo a gran escala en 520 escuelas de Andhra Pradesh, India."]},
+ {t:["Impact evaluation of the 7th tariff reform","Evaluación de impacto de la 7.ª reforma arancelaria"],o:["Ministry of Economy, Mexico, Department Head","Secretaría de Economía, México, Jefe de Departamento"],w:["2021 – 2022","2021 – 2022"],d:["I drafted tariff sections of the General Import and Export Tax Law and evaluated the reform's impact on Mexican businesses.","Redacté secciones arancelarias de la Ley de los Impuestos Generales de Importación y de Exportación y evalué el impacto de la reforma en las empresas mexicanas."]}
+];
+const card=x=>`<div class="ent"><div class="when">${bi(x.w[0],x.w[1])}</div><div><h3>${bi(x.t[0],x.t[1])}</h3><div class="org">${bi(x.o[0],x.o[1])}</div><p style="margin:4px 0 0;font-size:16px">${bi(x.d[0],x.d[1])}</p></div></div>`;
+document.getElementById('pg').innerHTML=pg.map(card).join('');
+document.getElementById('ev').innerHTML=ev.map(card).join('');
+
+const root=document.documentElement,be=document.getElementById('b-en'),bs=document.getElementById('b-es');
+function setLang(l){root.dataset.lang=l;root.lang=l;be.setAttribute('aria-pressed',l==='en');bs.setAttribute('aria-pressed',l==='es');try{localStorage.setItem('dm-lang',l)}catch(e){}}
+be.addEventListener('click',()=>setLang('en'));
+bs.addEventListener('click',()=>setLang('es'));
+let saved=null;try{saved=localStorage.getItem('dm-lang')}catch(e){}
+if(saved==='es')setLang('es');
+
+const secs=[...document.querySelectorAll('.sec')],links=[...document.querySelectorAll('.menu a')];
+const side=document.getElementById('side'),burger=document.getElementById('burger'),main=document.getElementById('main');
+function drawer(o){side.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)}
+function show(){const id=(location.hash||'#toc').slice(1);const t=secs.find(s=>s.id===id)||secs[0];
+ secs.forEach(s=>s.hidden=s!==t);links.forEach(a=>a.getAttribute('href')==='#'+t.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));main.scrollTop=0;drawer(false)}
+addEventListener('hashchange',show);
+burger.addEventListener('click',()=>drawer(!side.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+document.addEventListener('click',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!burger.contains(e.target))drawer(false)});
+const all=document.getElementById('all')||document.createElement('button'),st=[...document.querySelectorAll('details.st')];
+function syncAll(){const o=st.every(d=>d.open);all.innerHTML=o?'<span class="en">Collapse all</span><span class="es">Cerrar todo</span>':'<span class="en">Expand all</span><span class="es">Abrir todo</span>'}
+all.addEventListener('click',()=>{const o=!st.every(d=>d.open);st.forEach(d=>d.open=o);syncAll()});
+st.forEach(d=>d.addEventListener('toggle',syncAll));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countIn(root){if(reduce)return;root.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),d=1400;
+ const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=pre+Math.round(to*e).toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+addEventListener('hashchange',()=>{const t=secs.find(x=>!x.hidden);if(t)countIn(t)});
+st.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)countIn(d)}));
+{const order=[...document.querySelectorAll('.menu a[href^="#"]:not(.ctab)')].map(a=>({id:a.getAttribute('href').slice(1),h:a.innerHTML}));
+ const home=order[0];
+ order.forEach((o,i)=>{const sec=document.getElementById(o.id);if(!sec)return;
+  if(i>0)sec.insertAdjacentHTML('afterbegin',`<nav class="step" aria-label="Theory of change">${order.map((x,k)=>`<a href="#${x.id}" class="${['s0','s1','s2','s3','s4','s5','s6'][k]}"${k===i?' aria-current="step"':''}>${x.h}</a>`).join('<i aria-hidden="true"></i>')}</nav>`);
+  const pv=order[i-1],nx=order[i+1]||null;
+  sec.insertAdjacentHTML('beforeend',`<nav class="pn" aria-label="Section">${pv?`<a href="#${pv.id}"><small>${bi('Previous','Anterior')}</small>${pv.h}</a>`:''}${nx?`<a class="nx" href="#${nx.id}"><small>${bi('Next','Siguiente')}</small>${nx.h}</a>`:`<a class="nx" href="#toc"><small>${bi('Back to','Volver al')}</small>${home.h}</a>`}</nav>`)});
+ const q=document.getElementById('q'),qr=document.getElementById('qr');
+ document.getElementById('srch').addEventListener('submit',e=>{e.preventDefault();const f=qr.querySelector('a');if(f)f.click()});
+ q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<2){qr.innerHTML='';return}
+  const lang=root.dataset.lang==='es'?'es':'en',out=[];
+  order.forEach(o=>{const sec=document.getElementById(o.id);if(!sec)return;
+   const txt=[...sec.querySelectorAll('h2,h3,p,li,dd,dt,.ent,.idx a,.vis')].map(n=>{const c=n.cloneNode(true);c.querySelectorAll(lang==='es'?'.en':'.es').forEach(x=>x.remove());return c.textContent}).join(' ').replace(/\s+/g,' ');
+   const k=txt.toLowerCase().indexOf(v);if(k>=0){const t=document.createElement('span');t.textContent=(k>40?'…':'')+txt.slice(Math.max(0,k-40),k+70)+'…';out.push(`<li><a href="#${o.id}"><b>${o.h}</b>${t.innerHTML}</a></li>`)}});
+  qr.innerHTML=out.length?out.slice(0,6).join(''):`<li class="none">${bi('No matches','Sin resultados')}</li>`});
+ qr.addEventListener('click',e=>{if(e.target.closest('a')){q.value='';setTimeout(()=>qr.innerHTML='',0)}});
+}
+show();
+{const t=secs.find(x=>!x.hidden);if(t)countIn(t)}
+}
+</script>
+</body>
+</html>
