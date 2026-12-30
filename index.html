@@ -262,13 +262,15 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
 .refs b{font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:var(--acc)}
 .refs li>span{font:400 14px/1.45 Inter,sans-serif;color:var(--soft)}
 .refs a{font:500 14px Inter,sans-serif;color:var(--hot);margin-top:4px;word-break:break-word}
-#contact .grp{margin-top:34px}
 .tophead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:10px}.tophead .ttl{margin:0!important}
 .dl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff!important;font:600 14.5px Inter,sans-serif;text-decoration:none;transition:background .2s,transform .2s}
 .dl:hover{background:#9C7A2F;transform:translateY(-2px)}.dl:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .sidedl{margin:0 0 16px}.sidedl .dl{min-height:40px;font-size:13px;padding:0 14px;width:100%;justify-content:center}
 #toc h2.ttl{color:#9C7A2F}
-#toc .blk{color:#8A6A22;font-size:clamp(28px,3.4vw,40px);margin:14px 0 16px}
+#toc .blk{color:#8A6A22;font-size:clamp(26px,3vw,34px);margin:12px 0 14px}
+.menu a.xlink{margin-top:8px;border-top:1px solid var(--rule);border-radius:0 0 8px 8px;padding-top:4px}
+.dls{display:inline-flex;flex-wrap:wrap;gap:8px}.dl.alt{background:#9C7A2F}.dl.alt:hover{background:var(--acc)}
+.sidedl .dls{display:grid;grid-template-columns:1fr 1fr;width:100%}
 </style>
 </head>
 <body>
@@ -283,7 +285,7 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
 <nav class="side" id="side" aria-label="CV sections">
   <h1>Diego Mendoza Martínez</h1>
   <div class="tl"><span class="en">Economist. Design and evaluation of public policies and social programs</span><span class="es">Economista. Diseño y evaluación de políticas públicas y programas sociales</span></div>
-  <div class="sidedl"><a class="dl en" href="docs/one-pager-en.pdf" download aria-label="Download one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl es" href="docs/one-pager-es.pdf" download aria-label="Descargar one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a></div>
+  <div class="sidedl"><span class="dls"><a class="dl en" href="docs/one-pager-en.pdf" download aria-label="Download one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl es" href="docs/one-pager-es.pdf" download aria-label="Descargar one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl alt en" href="docs/cv-diego-mendoza-martinez-en.pdf" download aria-label="Download CV (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>CV (PDF)</a><a class="dl alt es" href="docs/cv-diego-mendoza-martinez-es.pdf" download aria-label="Descargar CV (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>CV (PDF)</a></span></div>
   <form class="srch" role="search" id="srch"><label for="q" class="sr"><span class="en">Search the site</span><span class="es">Buscar en el sitio</span></label><input id="q" type="search" autocomplete="off" placeholder="Search / Buscar" aria-controls="qr"><ul id="qr" class="qr" aria-live="polite"></ul></form>
   <div class="menu">
     <ul>
@@ -296,6 +298,7 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
       <li><a href="#impact"><span class="en">Impact</span><span class="es">Impacto</span></a></li>
       </ul></li>
     </ul>
+    <a class="xlink" href="#references"><span class="en">References</span><span class="es">Referencias</span></a>
     <a class="ctab" href="#contact"><span class="en">Contact me</span><span class="es">Contáctame</span></a>
   </div>
   <div class="foot">
@@ -310,7 +313,7 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
 <main class="main" id="main">
 
 <section class="sec" id="toc" hidden>
-  <div class="tophead"><h2 class="ttl"><span class="en">Welcome!</span><span class="es">¡Hola!</span></h2><a class="dl en" href="docs/one-pager-en.pdf" download aria-label="Download one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl es" href="docs/one-pager-es.pdf" download aria-label="Descargar one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a></div>
+  <div class="tophead"><h2 class="ttl"><span class="en">Welcome!</span><span class="es">¡Hola!</span></h2><span class="dls"><a class="dl en" href="docs/one-pager-en.pdf" download aria-label="Download one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl es" href="docs/one-pager-es.pdf" download aria-label="Descargar one-pager (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>One-pager (PDF)</a><a class="dl alt en" href="docs/cv-diego-mendoza-martinez-en.pdf" download aria-label="Download CV (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>CV (PDF)</a><a class="dl alt es" href="docs/cv-diego-mendoza-martinez-es.pdf" download aria-label="Descargar CV (PDF)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>CV (PDF)</a></span></div>
   <p class="lead en" style="max-width:70ch">Since I am an impact evaluation nerd, I thought it would be fun to explain myself this way, as a theory of change. Throughout my life I have received inputs, like my education, training and the support of many people and institutions, and I have turned them into activities, outputs and outcomes that drive my path toward the impact I want to make. Explore each stage to get to know me, my work and where I am headed. My door is always open to collaborations and to sharing insights toward this goal.</p>
   <p class="lead es" style="max-width:70ch">Como soy un nerd de la evaluación de impacto, pensé que sería divertido explicarme de esta forma, como una teoría de cambio. A lo largo de mi vida he recibido insumos, como mi educación, mi formación y el apoyo de muchas personas e instituciones, y los he convertido en actividades, productos y resultados que impulsan mi trayectoria hacia el impacto que quiero lograr. Explora cada etapa para conocerme, conocer mi trabajo y saber hacia dónde voy. Mi puerta siempre está abierta para colaborar y compartir ideas con este objetivo.</p>
   <h3 class="blk"><span class="en">My theory of change</span><span class="es">Mi teoría de cambio</span></h3>
@@ -456,6 +459,17 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
   <div class="cta"><a class="pri" href="mailto:dimendozamarti@gmail.com"><span class="en">Write to me</span><span class="es">Escríbeme</span></a><a href="https://www.linkedin.com/in/diego-mendoza-m">LinkedIn</a></div>
 </section>
 
+<section class="sec" id="references" hidden>
+  <h2 class="ttl"><span class="en">References</span><span class="es">Referencias</span></h2>
+  <p class="subt"><span class="en">People I have worked with</span><span class="es">Personas con quienes he trabajado</span></p>
+  <ul class="refs">
+    <li><b>Daniela Gómez Treviño</b><span><span class="en">Senior Research and Policy Manager, J-PAL North America</span><span class="es">Gerente Sénior de Investigación y Política, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/gomez-trevino" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
+    <li><b>Laura Ruiz-Gaona</b><span><span class="en">Research Manager, J-PAL North America</span><span class="es">Gerente de Investigación, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/ruiz-0" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
+    <li><b>Sara van Nes</b><span><span class="en">Policy and Training Manager, J-PAL North America</span><span class="es">Gerente de Política y Capacitación, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/van-nes" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
+    <li><b>Laura Botwinick, MS</b><span><span class="en">Director of the Graduate Program in Health Administration and Policy, The University of Chicago</span><span class="es">Directora del Programa de Posgrado en Administración y Política de Salud, Universidad de Chicago</span></span><a href="mailto:lbotwinick@uchicago.edu"><span class="en">lbotwinick@uchicago.edu</span><span class="es">lbotwinick@uchicago.edu</span></a></li>
+  </ul>
+</section>
+
 <section class="sec" id="contact" hidden>
   <h2 class="ttl"><span class="en">Contact me</span><span class="es">Contáctame</span></h2>
   <p class="subt"><span class="en">My door is always open</span><span class="es">Mi puerta siempre está abierta</span></p>
@@ -465,13 +479,6 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
     <a class="cc" href="mailto:dimendozamarti@gmail.com"><b><span class="en">Email</span><span class="es">Correo</span></b><span>dimendozamarti@gmail.com</span></a>
     <a class="cc" href="https://www.linkedin.com/in/diego-mendoza-m" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/diego-mendoza-m</span></a>
   </div>
-  <h3 class="grp"><span class="en">References</span><span class="es">Referencias</span></h3>
-  <ul class="refs">
-    <li><b>Daniela Gómez Treviño</b><span><span class="en">Senior Research and Policy Manager, J-PAL North America</span><span class="es">Gerente Sénior de Investigación y Política, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/gomez-trevino" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
-    <li><b>Laura Ruiz-Gaona</b><span><span class="en">Research Manager, J-PAL North America</span><span class="es">Gerente de Investigación, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/ruiz-0" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
-    <li><b>Sara van Nes</b><span><span class="en">Policy and Training Manager, J-PAL North America</span><span class="es">Gerente de Política y Capacitación, J-PAL Norteamérica</span></span><a href="https://www.povertyactionlab.org/person/van-nes" target="_blank" rel="noopener"><span class="en">J-PAL profile</span><span class="es">Perfil en J-PAL</span></a></li>
-    <li><b>Laura Botwinick, MS</b><span><span class="en">Director of the Graduate Program in Health Administration and Policy, The University of Chicago</span><span class="es">Directora del Programa de Posgrado en Administración y Política de Salud, Universidad de Chicago</span></span><a href="mailto:lbotwinick@uchicago.edu"><span class="en">lbotwinick@uchicago.edu</span><span class="es">lbotwinick@uchicago.edu</span></a></li>
-  </ul>
 </section>
 
 <footer class="ft">
@@ -582,7 +589,7 @@ function countIn(root){if(reduce)return;root.querySelectorAll('.cnt').forEach(el
  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=pre+Math.round(to*e).toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 addEventListener('hashchange',()=>{const t=secs.find(x=>!x.hidden);if(t)countIn(t)});
 st.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)countIn(d)}));
-{const order=[...document.querySelectorAll('.menu a[href^="#"]:not(.ctab)')].map(a=>({id:a.getAttribute('href').slice(1),h:a.innerHTML}));
+{const order=[...document.querySelectorAll('.menu a[href^="#"]:not(.ctab):not(.xlink)')].map(a=>({id:a.getAttribute('href').slice(1),h:a.innerHTML}));
  const home=order[0];
  order.forEach((o,i)=>{const sec=document.getElementById(o.id);if(!sec)return;
   if(i>0)sec.insertAdjacentHTML('afterbegin',`<nav class="step" aria-label="Theory of change">${order.map((x,k)=>`<a href="#${x.id}" class="${['s0','s1','s2','s3','s4','s5','s6'][k]}"${k===i?' aria-current="step"':''}>${x.h}</a>`).join('<i aria-hidden="true"></i>')}</nav>`);
