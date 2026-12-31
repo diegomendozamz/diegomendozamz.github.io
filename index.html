@@ -434,6 +434,7 @@ blockquote.imp{margin:0 0 26px;padding:22px 24px;border-left:4px solid var(--cor
 .jbot .jcard{margin-top:0;position:sticky;top:16px}
 .jbot .jtl{max-height:560px}
 @media (max-width:900px){.jbot{grid-template-columns:1fr}.jbot .jcard{position:static}}
+.menu .sidedl a.dl{margin:0;padding:0 14px;color:#fff}
 </style>
 </head>
 <body>
@@ -808,7 +809,7 @@ btns.forEach(b=>b.addEventListener('click',()=>sel(b.dataset.id)));
 const svg=document.querySelector('.jmap'),W=960,H=430,P={},zi=document.getElementById('jzi'),zo=document.getElementById('jzo'),zr=document.getElementById('jzr');
 const red=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 mks.forEach(m=>{const t=m.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)\)/);P[m.dataset.p]=[+t[1],+t[2]];const L=PL[m.dataset.p];
- [['en',L[0]],['es',L[1]]].forEach(([c,txt])=>{const t2=document.createElementNS('http://www.w3.org/2000/svg','text');t2.setAttribute('class','lb '+c);t2.setAttribute('x','11');t2.setAttribute('y','-9');t2.textContent=txt;m.appendChild(t2)});});
+ [['en',L[0]],['es',L[1]]].forEach(([c,txt])=>{const t2=document.createElementNS('http://www.w3.org/2000/svg','text');t2.setAttribute('class','lb '+c);const lo={cdmx:[-11,-9,'end'],pue:[11,16,'start'],chi:[-11,-9,'end']}[m.dataset.p]||[11,-9,'start'];t2.setAttribute('x',lo[0]);t2.setAttribute('y',lo[1]);t2.setAttribute('text-anchor',lo[2]);t2.textContent=txt;m.appendChild(t2)});});
 let vb={x:0,y:0,w:W,h:H},raf=0;
 const clamp=v=>{const w=Math.min(W,Math.max(W/8,v.w)),h=w*H/W;return{x:Math.min(W-w,Math.max(0,v.x)),y:Math.min(H-h,Math.max(0,v.y)),w,h}};
 function apply(v){vb=v;svg.setAttribute('viewBox',`${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);const k=W/v.w;
