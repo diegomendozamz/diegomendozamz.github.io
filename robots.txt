@@ -1,0 +1,5 @@
+# Diego Mendoza Martínez, personal website
+User-agent: *
+Allow: /
+
+Sitemap: https://diegomendozamz.github.io/sitemap.xml
